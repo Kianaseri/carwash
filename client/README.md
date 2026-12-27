@@ -1,16 +1,56 @@
-# React + Vite
+# Carwash Client
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+فرانت‌اند فارسی و راست‌چین وب‌سایت کارواش با React، Vite و React Router.
 
-Currently, two official plugins are available:
+## راه‌اندازی
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. این پوشه را جایگزین پوشه `client` فعلی کنید.
+2. ترمینال را در همین پوشه باز کنید.
+3. وابستگی‌ها را نصب کنید:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+4. فایل `.env.example` را به `.env` کپی کنید و آدرس API را بررسی کنید:
 
-## Expanding the ESLint configuration
+```env
+VITE_API_URL=http://localhost:7070/carwash/server
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+5. اجرا:
+
+```bash
+npm run dev
+```
+
+6. بررسی نسخه نهایی:
+
+```bash
+npm run build
+```
+
+## مسیرها
+
+- `/` صفحه اصلی
+- `/services` خدمات
+- `/about` درباره ما
+- `/gallery` گالری
+- `/contact` تماس با ما
+- `/admin/login` ورود مدیریت
+- `/admin` داشبورد اولیه
+- `/admin/reservations` رزروها
+- `/admin/services` خدمات
+- `/admin/gallery` گالری
+- `/admin/finance` درآمد و هزینه
+- `/admin/reports` گزارش‌ها
+- `/admin/users` مدیران
+- `/admin/settings` تنظیمات
+
+## نکته مهم درباره بک‌اند
+
+صفحات و اجزای فرانت‌اند آماده‌اند. اتصال سلامت API از `GET /` استفاده می‌کند. فرم رزرو و تماس به‌ترتیب مسیرهای `POST /reservations` و `POST /contact` را صدا می‌زنند؛ این endpointها باید در بک‌اند پیاده‌سازی شوند. ورود مدیر، داده‌های داشبورد و عملیات CRUD پنل نیز تا زمان تکمیل API بک‌اند نمایشی هستند و هنوز احراز هویت واقعی ندارند.
+
+## شخصی‌سازی قبل از انتشار
+
+شماره تلفن، آدرس، ساعات کاری، نام برند و تصاویر نمونه را با اطلاعات واقعی کسب‌وکار جایگزین کنید. تصاویر فعلی از Unsplash بارگذاری می‌شوند و برای نمایش به اینترنت نیاز دارند.
