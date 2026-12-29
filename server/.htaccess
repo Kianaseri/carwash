@@ -4,6 +4,13 @@ Options -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # پوشه‌های داخلی از مرورگر قابل دانلود نباشند
+    RewriteRule ^(config|database|scripts|utils|routes|middleware|models|controllers)(/|$) - [F,L]
+
+    # Preserve Authorization header for PHP
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
     RewriteCond %{REQUEST_FILENAME} -f [OR]
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
